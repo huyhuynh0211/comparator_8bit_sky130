@@ -1,0 +1,9 @@
+*.raw
+*.vcd
+*.ext
+*.bak
+*.bak2
+extfiles/
+X2/report/
+*.tex
+
