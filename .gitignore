@@ -9,5 +9,5 @@ report/
 *.docx
 report.pdf
 07_Report.pdf
-X2/magic/*.png
+magic/*.png
 *.zip
