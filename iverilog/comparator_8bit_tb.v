@@ -6,7 +6,6 @@ module comparator_8bit_tb;
   integer i, j, errors, total;
   reg exp_lt, exp_eq, exp_gt;
 
-  // VDD/GND để hở như trong tb của repo (mô phỏng logic không cần).
   comparator_8bit dut (.A(A), .B(B), .LT(LT), .EQ(EQ), .GT(GT));
 
   initial begin

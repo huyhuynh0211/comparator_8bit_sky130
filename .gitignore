@@ -4,6 +4,10 @@
 *.bak
 *.bak2
 extfiles/
-X2/report/
+report/
 *.tex
-
+*.docx
+report.pdf
+07_Report.pdf
+magic/*.png
+*.zip

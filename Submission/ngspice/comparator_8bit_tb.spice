@@ -1,0 +1,56 @@
+
+.lib $PDK_ROOT/$PDK/libs.tech/combined/sky130.lib.spice tt
+
+.include $PWD/../magic/comparator_8bit.rcx.spice
+
+Vvdd VDD 0 DC 1.8
+
+Va7 A[7] 0 DC 0
+Va6 A[6] 0 DC 0
+Va5 A[5] 0 DC 0
+Va4 A[4] 0 DC 0
+Va3 A[3] 0 DC 0
+Va2 A[2] 0 DC 0
+Va1 A[1] 0 DC 0
+Va0 A[0] 0 DC 0
+
+Vb7 B[7] 0 DC 0
+Vb6 B[6] 0 DC 0
+Vb5 B[5] 0 DC 0
+Vb3 B[3] 0 DC 0
+Vb2 B[2] 0 DC 0
+Vb1 B[1] 0 DC 0
+Vb0 B[0] 0 DC 0
+
+Vb4 B[4] 0 PWL(
++ 0n      1.8
++ 2n      1.8
++ 2.02n   0
++ 7n      0
++ 7.02n   1.8
++ 20n     1.8
++ )
+
+Xcmp8 A[7] A[6] A[5] A[4] A[3] A[2] A[1] A[0] B[7] B[6] B[5] B[4] B[3] B[2] B[1] B[0] LT GT EQ VDD GND comparator_8bit
+
+Cload_lt LT 0 0.01pF
+Cload_eq EQ 0 0.01pF
+Cload_gt GT 0 0.01pF
+
+.tran 1ps 20ns
+
+.save v(B[4]) v(LT) v(GT) v(EQ) i(Vvdd)
+
+.meas tran tpd_lt_r TRIG v(B[4]) VAL=0.9 RISE=1 TARG v(LT) VAL=0.9 RISE=1
+.meas tran tpd_lt_f TRIG v(B[4]) VAL=0.9 FALL=1 TARG v(LT) VAL=0.9 FALL=1
+
+.meas tran tpd_eq_r TRIG v(B[4]) VAL=0.9 FALL=1 TARG v(EQ) VAL=0.9 RISE=1
+.meas tran tpd_eq_f TRIG v(B[4]) VAL=0.9 RISE=1 TARG v(EQ) VAL=0.9 FALL=1
+
+.meas tran iavg AVG i(Vvdd) FROM=2n TO=12n
+.meas tran tpd_max PARAM='max(max(tpd_lt_r,tpd_lt_f),max(tpd_eq_r,tpd_eq_f))'
+.meas tran tmin    PARAM='tpd_max+0.2n'
+.meas tran fmax    PARAM='1/tmin'
+.meas tran pavg    PARAM='-1.8*iavg'
+
+.end

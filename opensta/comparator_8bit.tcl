@@ -3,7 +3,6 @@ read_liberty $env(PDK_ROOT)/$env(PDK)/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_
 read_verilog ../xschem/comparator_8bit.v
 link_design comparator_8bit
 
-# Virtual clock cho mạch tổ hợp: 10 ns ~ 100 MHz
 create_clock -name clk -period 10.0
 
 set_input_delay  -max 0.0  -clock clk [get_ports {A* B*}]
